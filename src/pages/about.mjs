@@ -1,95 +1,82 @@
-import { intro, sectors } from '../data/site.mjs';
-import { groups, sections, further } from '../data/services.mjs';
-import { page, pageHead, photo, esc, heading, icon } from '../templates/layout.mjs';
-import { leadershipCareers, contactBand } from '../templates/components.mjs';
-
-const pad = (n) => String(n).padStart(2, '0');
-
-// Scope facts quoted from the original Services page.
-const scope = [
-  ['Voltage range', 'Control & relay panels, HT/LT switchgear, substation equipment and SAS products from 400 V to 765 kV'],
-  ['Substations', 'Primary and secondary equipment in AIS & GIS substations up to 765 kV'],
-  ['SAS voltage levels', '11 kV, 33 kV, 132 kV, 220 kV, 440 kV, 765 kV'],
-  ['Communication protocols', 'IEC 61850 Ed1 & Ed2, DNP3.0, MODBUS, IEC 101, 103, 104 & Courier'],
-  ['Relay makes', 'ABB/Hitachi, GE/Alstom, SIEMENS, Schneider Electric, SEL, NR Electric, Toshiba, L&T, Easun Reyrolle, Ashida, Avana, JVS, Megawin & every make'],
-  ['Engineering software', 'ETAP (E-TAP) for relay coordination, load flow and power system analysis studies; Electrical CAD for scheme drawings'],
-];
+import { company, leadership, purpose, facts, contact } from '../data/site.mjs';
+import { page, esc, eyebrow, ctaBand, crumbs, breadcrumbNode, photo, icon } from '../templates/layout.mjs';
 
 export default {
   path: '/about/',
   active: 'about',
-  title: 'About | SPS Engineering Solutions, Hyderabad',
+  title: 'About SPS Engineering Solutions | Hyderabad',
   description:
-    'SPS Engineering Solutions, Hyderabad — mission, vision and leadership. We electrify, automate and digitalize the world around us, with a steadfast focus on safety.',
+    'SPS Engineering Solutions, Hyderabad: protection, substation automation and electrical testing and commissioning, led by an ex General Electric protection engineer.',
+  og: 'about',
+  ogTitle: 'About SPS Engineering Solutions',
   render() {
+    const trail = [{ name: 'Home', href: '/' }, { name: 'About', href: '/about/' }];
     const body = `
-${pageHead({
-  eyebrow: 'About SPS Engineering Solutions',
-  title: intro.heading,
-  lead: 'Protection relay testing, substation automation, equipment testing and engineering for power generation, transmission, distribution and industry, from Hyderabad.',
-  image: 'photography/aerial-breaker-bay',
-  imageAlt: 'Aerial view of a high-voltage circuit-breaker bay in a substation',
-})}
-
-<section class="section section-ivory" aria-labelledby="purpose-title">
-  <div class="wrap purpose">
-    <div class="purpose-aside">
-      ${heading({ eyebrow: 'Purpose', title: 'Mission, vision and direction', id: 'purpose-title' })}
-      ${photo('photo/panel-technician', { alt: 'Technician working on an electrical distribution panel with a tablet', sizes: '(min-width: 1000px) 34vw, 100vw', cls: 'purpose-figure' })}
+${crumbs(trail)}
+<section class="page-head" aria-labelledby="h1">
+  <div class="wrap page-head-grid">
+    <div class="page-head-copy">
+      ${eyebrow(company.tagline)}
+      <h1 id="h1">About ${esc(company.name)}</h1>
+      <p class="lead">An electrical engineering company based in ${esc(company.city)}, focused on protection, substation automation and the testing and commissioning of electrical equipment from ${facts.voltageRange.from} to ${facts.voltageRange.to}.</p>
     </div>
-    <ol class="statement-rows" role="list">
-      ${intro.statements
-        .map(
-          (s, i) => `<li class="srow reveal" id="${s.id}">
-        <p class="srow-n" aria-hidden="true">${pad(i + 1)}</p>
-        <h3>${esc(s.title)}</h3>
-        <p class="srow-text">${esc(s.text)}</p>
-      </li>`,
-        )
-        .join('')}
-    </ol>
+    <div class="page-head-aside">${photo('photography/gis-420kv', { alt: 'Gas-insulated switchgear installation in an outdoor substation', cls: 'ph-4x5', sizes: '(min-width: 1024px) 33vw, 100vw', eager: true })}</div>
   </div>
 </section>
 
-<section class="section section-white" aria-labelledby="scope-title">
-  <div class="wrap scope">
-    <div class="scope-text reveal">
-      ${heading({ eyebrow: 'Who we work with', title: 'Sectors we serve', id: 'scope-title' })}
-      <p class="lead">${esc(sectors.served)}</p>
-      <p>Our Operation and Maintenance services cover industries including:</p>
-      <ul class="tag-list" role="list">${sectors.industries.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
-      <a class="link-arrow" href="/customers/">See our customers ${icon.arrow}</a>
-      ${photo('photography/relay-panels', { alt: 'Control and relay panels with meters and annunciator windows at an industrial plant', sizes: '(min-width: 1000px) 40vw, 100vw', cls: 'scope-figure' })}
+<section class="section bg-white hairline-top" aria-labelledby="who">
+  <div class="wrap split">
+    <div class="split-body" style="grid-column:1 / span 6">
+      ${eyebrow('Who we are', '01')}
+      <h2 id="who">${esc(company.motto)}.</h2>
     </div>
-    <div class="scope-facts reveal">
-      <h3 class="facts-title">Technical capability at a glance</h3>
-      <dl class="fact-list">
-        ${scope.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}
+    <div class="split-body reveal" style="grid-column:8 / -1">
+      <dl class="plate">
+        <div><dt class="label">Based in</dt><dd>${esc(company.city)}, ${esc(company.region)}, ${esc(company.country)}</dd></div>
+        <div><dt class="label">Voltage range</dt><dd>${facts.voltageRange.from} to ${facts.voltageRange.to}; ${esc(facts.substations)}</dd></div>
+        <div><dt class="label">Sectors</dt><dd>${esc(facts.sectorsLine)}</dd></div>
+        <div><dt class="label">Reports</dt><dd>${esc(facts.reports)}</dd></div>
+        <div><dt class="label">Studies</dt><dd>Power system studies in ${facts.studiesTool}</dd></div>
       </dl>
     </div>
   </div>
 </section>
 
-<section class="section section-stone" aria-labelledby="areas-title">
+<section class="section" aria-labelledby="purpose">
   <div class="wrap">
-    <div class="split-head">
-      ${heading({ eyebrow: 'What we do', title: 'Service areas', id: 'areas-title' })}
-      <a class="btn btn-outline" href="/services/">All services ${icon.arrow}</a>
+    <header class="sec-head">${eyebrow('Purpose', '02')}<h2 id="purpose">Mission, vision and direction</h2></header>
+    <div class="purpose reveal">${purpose.map((p) => `<div id="${p.id}"><h3>${esc(p.title)}</h3><p>${esc(p.text)}</p></div>`).join('')}</div>
+  </div>
+</section>
+
+<section class="section bg-white hairline-top" aria-labelledby="leadership">
+  <div class="wrap leader">
+    <div class="leader-name reveal">
+      ${eyebrow('Leadership', '03')}
+      <h2 id="leadership" class="big">${esc(leadership.name)}</h2>
+      <p class="label" style="margin-top:12px">${esc(leadership.role)}</p>
     </div>
-    <div class="areas">
-      ${groups
-        .map((g, gi) => {
-          const links = g.id === 'further' ? further.map((f) => ({ id: f.id, nav: f.title })) : sections.filter((s) => s.group === g.id);
-          return `<div class="area reveal"><p class="area-n" aria-hidden="true">${pad(gi + 1)}</p><h3>${esc(g.title)}</h3><ul role="list">${links.map((s) => `<li><a href="/services/#${s.id}">${esc(s.nav)}${icon.arrow}</a></li>`).join('')}</ul></div>`;
-        })
-        .join('')}
+    <div class="leader-body reveal">
+      <dl class="plate">
+        <div><dt class="label">Background</dt><dd>${esc(leadership.facts[0])}</dd></div>
+        <div><dt class="label">Experience</dt><dd>${esc(leadership.facts[1])}</dd></div>
+      </dl>
+      <p style="margin-top:28px"><a class="link-arrow" href="${contact.email.href}">${icon.mail} ${esc(contact.email.display)}</a></p>
     </div>
   </div>
 </section>
 
-${leadershipCareers({ careers: false })}
-${contactBand()}
+<section class="section" aria-labelledby="safety">
+  <div class="wrap split">
+    <div class="split-body" style="grid-column:1 / span 5">${eyebrow('Safety & quality', '04')}<h2 id="safety">Safety underscores every aspect of our operations.</h2></div>
+    <div class="split-body prose reveal" style="grid-column:7 / -1">
+      <p>Our mission commits us to a steadfast focus on safety, and our vision places it beneath every aspect of how we work — from the way a test is planned on site to the way results are recorded.</p>
+      <p>${esc(facts.reports)}</p>
+    </div>
+  </div>
+</section>
+${ctaBand()}
 `;
-    return page({ ...this, body, ogImage: 'photo/panel-technician' });
+    return page({ ...this, body, schema: [breadcrumbNode(trail), { '@type': 'AboutPage', name: `About ${company.name}`, url: 'https://spsserviceshyd.in/about/' }] });
   },
 };

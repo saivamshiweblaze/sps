@@ -1,84 +1,76 @@
-// Company-wide facts. Every value here comes from the original website
-// (source-original/original-homepage-download.html and original-services-live.html).
-// See docs/content-inventory.md for the source of each item.
+// Company-wide facts. Sources are tagged:
+//   [live]   the client's original website (source-original/, archive spsserviceshyd-main.zip)
+//   [client] the client's redevelopment brief (docs/redevelopment-blueprint.md §4)
+// Nothing here is invented. Open questions live in docs/client-confirmation-register.md.
 
-export const SITE_URL = 'https://spsserviceshyd.in'; // existing production domain
+export const SITE_URL = 'https://spsserviceshyd.in'; // [live] production domain (final confirmation: register Q38)
 
 export const company = {
   name: 'SPS Engineering Solutions',
   shortName: 'SPS',
-  location: 'Hyderabad, India.',
-  locality: 'Hyderabad',
-  country: 'IN',
-  copyright: 'All rights reserved @ SPS Engineering Solutions.',
-  phones: [
-    { display: '+91 9581283853', href: 'tel:+919581283853' },
-    { display: '+91 9052269804', href: 'tel:+919052269804' },
-  ],
-  emails: [
-    { display: 'relay@spsserviceshyd.in', href: 'mailto:relay@spsserviceshyd.in' },
-    { display: 'spsserviceshyd@gmail.com', href: 'mailto:spsserviceshyd@gmail.com' },
-  ],
+  city: 'Hyderabad', // [live] "Hyderabad, India."
+  region: 'Telangana', // Hyderabad is in Telangana (geography, not a service-area claim)
+  country: 'India',
+  countryCode: 'IN',
+  tagline: 'Keeping your system stable', // [live] hero "Keeping Your System Stable"
+  motto: 'We electrify, automate and digitalize the world around us', // [live]
 };
 
-// Hero (homepage, original #home)
-export const hero = {
-  titleLines: ['Keeping Your', 'System Stable'],
-  lead: 'We aim to set the benchmark in the way we',
-  quote: '“electrify, automate and digitalize”',
-  tail: 'the world around us',
+// [client] The ONLY primary contacts. Old contacts (+91 9052269804, relay@spsserviceshyd.in)
+// are deliberately not published; see register Q1/Q2.
+export const contact = {
+  phone: { display: '+91 95812 83853', short: '95812 83853', href: 'tel:+919581283853', e164: '+919581283853' },
+  email: { display: 'spsserviceshyd@gmail.com', href: 'mailto:spsserviceshyd@gmail.com' },
+  // WhatsApp CTA stays off until the client confirms the number supports WhatsApp (register Q3).
+  whatsapp: false,
 };
 
-// Original intro section heading + three statements
-export const intro = {
-  heading: 'We electrify, automate and digitalize the world around us',
-  statements: [
-    {
-      id: 'mission',
-      title: 'Our Mission',
-      text: "Our mission is to ensure unparalleled customer satisfaction through the delivery of high-quality services, value-added solutions, and prompt service delivery. We are committed to providing innovative solutions tailored to meet our customers' technical needs, while maintaining a steadfast focus on safety.",
-    },
-    {
-      id: 'vision',
-      title: 'Our Vision',
-      text: "Our vision is to excel in understanding our customers' technical requirements and providing straightforward solutions. We prioritize constant communication and support, striving to be the industry leader in electrical substation protection and automation systems. Our unwavering commitment to safety underscores every aspect of our operations.",
-    },
-    {
-      id: 'leading',
-      title: 'Leading the Way',
-      // Source starts with a lowercase "we"; capitalised.
-      text: 'We strive to set the benchmark in the way we electrify, automate, and digitalize the world around us. Through innovative solutions and unwavering commitment, we aim to exceed industry standards and deliver unmatched value to our customers.',
-    },
-  ],
-};
-
+// [live] Leadership, footer of the original site.
 export const leadership = {
   name: 'Venu Gopal Chitla',
-  nameSource: 'VENU GOPAL CHITLA',
   role: 'Managing Director',
-  lines: ['Ex General Electric Employee', '10+ years of experience in protection field'],
+  facts: ['Ex General Electric employee', '10+ years of experience in the protection field'],
 };
 
-export const careers = {
-  heading: 'Careers',
-  text: 'Unlock your potential with us! We offer exciting career opportunities that promise growth and development. Join our dynamic team and be part of a company that values innovation and excellence.',
-  cta: 'Send Your CV',
-  email: 'relay@spsserviceshyd.in',
+// [live] Mission / vision / leading the way (meaning preserved; light copy-edit only).
+export const purpose = [
+  {
+    id: 'mission',
+    title: 'Mission',
+    text: "To ensure unparalleled customer satisfaction through high-quality services, value-added solutions and prompt service delivery — providing innovative solutions tailored to our customers' technical needs, with a steadfast focus on safety.",
+  },
+  {
+    id: 'vision',
+    title: 'Vision',
+    text: "To excel in understanding our customers' technical requirements and providing straightforward solutions, with constant communication and support — striving to be the industry leader in electrical substation protection and automation systems, with safety underscoring every aspect of our operations.",
+  },
+  {
+    id: 'direction',
+    title: 'Leading the way',
+    text: 'To set the benchmark in the way we electrify, automate and digitalize the world around us, exceeding industry standards and delivering unmatched value to our customers.',
+  },
+];
+
+// [live] Verified scope facts used across the site.
+export const facts = {
+  voltageRange: { from: '400 V', to: '765 kV' }, // [live] "400v to 765kv", "from 400V to 765kV"
+  substations: 'AIS & GIS substations up to 765 kV', // [live]
+  reports: 'Test reports are submitted in both soft and hard copy, accompanied by our CEIG licence number for reference.', // [live]
+  sectorsLine: 'Power generation plants, transmission, distribution and industries across various domains.', // [live]
+  studiesTool: 'ETAP', // [live]
 };
 
-// Facts stated on the original Services page, re-used (verbatim) on About/Customers.
-export const sectors = {
-  served: 'We offer Services to Power Generation Plants, Transmission, Distribution & Industries of Various domains.',
-  industries: ['Cement Plants', 'Sugar Plants', 'Steel Plants', 'Refineries', 'Power Plants'],
-  industriesSource:
-    'We provide Operation and Maintenance (O & M) Service to Control & Relay Panels, HT/LT Switchgear, Substation Equipments, SAS Products from 400V to 765kV, and PCC/MCC panels of various industries including Cement Plants, Sugar Plants, Steel Plants, Refineries, and Power Plants.',
-};
+export const navGroups = [
+  { id: 'protection', label: 'Protection & Automation' },
+  { id: 'testing', label: 'Testing & Commissioning' },
+  { id: 'engineering', label: 'Engineering & Support' },
+];
 
 export const nav = [
-  { href: '/', label: 'Home', key: 'home' },
-  { href: '/about/', label: 'About', key: 'about' },
-  { href: '/services/', label: 'Services', key: 'services' },
-  { href: '/testing-equipment/', label: 'Testing Equipment', key: 'equipment' },
+  { href: '/services/', label: 'Services', key: 'services', mega: true },
+  { href: '/testing-equipment/', label: 'Equipment', key: 'equipment' },
+  { href: '/industries/', label: 'Industries', key: 'industries' },
   { href: '/customers/', label: 'Customers', key: 'customers' },
+  { href: '/about/', label: 'About', key: 'about' },
   { href: '/contact/', label: 'Contact', key: 'contact' },
 ];

@@ -1,41 +1,35 @@
-import { sectors } from '../data/site.mjs';
 import { customers } from '../data/customers.mjs';
-import { page, pageHead, esc, heading, icon } from '../templates/layout.mjs';
-import { logoGrid, contactBand } from '../templates/components.mjs';
+import { page, eyebrow, ctaBand, crumbs, breadcrumbNode, icon } from '../templates/layout.mjs';
+import { logoGrid } from './home.mjs';
 
 export default {
   path: '/customers/',
   active: 'customers',
   title: 'Customers | SPS Engineering Solutions, Hyderabad',
   description:
-    'Customers of SPS Engineering Solutions across power generation, transmission, distribution and industry — including steel, sugar, cement, refinery and power plants.',
+    'Organisations SPS Engineering Solutions has worked with, across airports, steel, power, sugar, batteries, consumer goods and electrical engineering.',
+  og: 'customers',
+  ogTitle: 'Our customers',
   render() {
+    const trail = [{ name: 'Home', href: '/' }, { name: 'Customers', href: '/customers/' }];
     const body = `
-${pageHead({
-  eyebrow: 'Customers & Experience',
-  title: 'Our Customers',
-})}
-
-<section class="section section-ivory" aria-labelledby="logos-title">
-  <div class="wrap">
-    ${heading({ eyebrow: `${customers.length} organisations`, title: 'Organisations we have worked with', id: 'logos-title' })}
-    ${logoGrid({ captions: true })}
-  </div>
-</section>
-
-<section class="section" aria-labelledby="sectors-title">
-  <div class="wrap split-2 align-start">
-    <div class="reveal">
-      ${heading({ eyebrow: 'Sectors', title: 'Industries served by our O&M services', id: 'sectors-title' })}
-    </div>
-    <div class="reveal">
-      <ul class="tag-list" role="list">${sectors.industries.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
-      <a class="link-arrow" href="/services/#annual-contract">Operation &amp; maintenance contract details ${icon.arrow}</a>
+${crumbs(trail)}
+<section class="page-head simple" aria-labelledby="h1">
+  <div class="wrap page-head-grid">
+    <div class="page-head-copy">
+      ${eyebrow('Customers')}
+      <h1 id="h1">Our customers</h1>
+      <p class="lead">Organisations we have worked with, from power and steel to airports and manufacturing.</p>
     </div>
   </div>
 </section>
-${contactBand()}
+<div class="wrap section" style="padding-top:0">
+  <h2 class="sr-only">Customer logos</h2>
+  ${logoGrid(customers)}
+  <p style="margin-top:40px"><a class="link-arrow" href="/industries/">Industries we serve ${icon.arrow}</a></p>
+</div>
+${ctaBand()}
 `;
-    return page({ ...this, body });
+    return page({ ...this, body, schema: [breadcrumbNode(trail)] });
   },
 };

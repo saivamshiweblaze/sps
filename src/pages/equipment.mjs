@@ -1,98 +1,66 @@
-import { categories, photos, heading as equipmentHeading } from '../data/equipment.mjs';
-import { sections } from '../data/services.mjs';
-import { page, pageHead, img, esc, heading, icon } from '../templates/layout.mjs';
-import { contactBand } from '../templates/components.mjs';
+import { categories, photos } from '../data/equipment.mjs';
+import { published, serviceUrl } from '../data/services.mjs';
+import { page, esc, img, eyebrow, ctaBand, crumbs, breadcrumbNode } from '../templates/layout.mjs';
 
-const relayKits = sections.find((s) => s.id === 'relay-test-kits');
-const rental = sections.find((s) => s.id === 'rental');
-const pad = (n) => String(n).padStart(2, '0');
+// Which published services use each item (derived from services.mjs `equipment`).
+const usedBy = (n) => published.filter((s) => s.equipment.map(String).includes(String(n)));
+const shortName = (s) => s.name.replace(' Testing', '').replace('Substation Automation (SAS) & SCADA', 'SAS & SCADA');
 
 export default {
   path: '/testing-equipment/',
   active: 'equipment',
-  title: 'Calibrated Testing Equipment | SPS Engineering Solutions, Hyderabad',
+  title: 'Electrical Testing Equipment: Omicron CPC 100, CMC 356 | SPS',
   description:
-    'Calibrated primary testing equipment held by SPS Engineering Solutions: tan delta, circuit breaker analysers, Hi-Pot, SFRA, CPC 100, winding resistance, micro ohm meters, relay test kits and more.',
+    'Our testing equipment: Omicron CMC 356 and CPC 100, tan delta kit, sweep frequency analyser, circuit breaker analysers, Hi-Pot, injection kits and meters.',
+  og: 'testing-equipment',
+  ogTitle: 'Testing equipment',
   render() {
-    const total = categories.reduce((n, c) => n + c.items.length, 0);
+    const trail = [{ name: 'Home', href: '/' }, { name: 'Testing equipment', href: '/testing-equipment/' }];
+    const cats = categories
+      .map(
+        (c) => `<section class="eq-cat reveal" aria-labelledby="${c.id}">
+  <div class="eq-cat-head"><h2 id="${c.id}">${esc(c.title)}</h2></div>
+  <div class="table-wrap"><table class="data-table stack eq-table">
+    <thead><tr><th scope="col">Instrument</th><th scope="col">Rating / make</th><th scope="col">Used for</th></tr></thead>
+    <tbody>${c.items
+      .map((it) => {
+        const uses = usedBy(it.n);
+        return `<tr><th scope="row">${esc(it.name)}</th><td class="mono" data-label="Rating / make">${esc(it.spec) || '—'}</td><td class="uses" data-label="Used for">${
+          uses.length ? uses.map((s) => `<a href="${serviceUrl(s.slug)}">${esc(shortName(s))}</a>`).join('') : '<span class="fine">General site testing</span>'
+        }</td></tr>`;
+      })
+      .join('')}</tbody>
+  </table></div>
+</section>`,
+      )
+      .join('');
+
+    const gallery = [photos.cmc356, photos.cpc100, photos.testPanel, photos.caseKit1, photos.caseKit2, photos.multimeters]
+      .map((p) => `<li class="kit"><div class="kit-img">${img(p.key, { alt: p.alt, sizes: '(min-width: 760px) 33vw, 50vw' })}</div></li>`)
+      .join('');
+
     const body = `
-${pageHead({
-  eyebrow: 'Testing Equipment',
-  title: equipmentHeading,
-  lead: 'Calibrated primary test instruments, relay test kits and rental kits, grouped by test area.',
-  image: 'equipment/eq-3',
-  imageAlt: 'Test panel with meters, selector switches and a wiring diagram inside the door',
-})}
-
-<nav class="cat-bar" aria-label="Equipment categories" data-cat-bar>
-  <div class="wrap">
-    <ul class="cat-nav" role="list">
-      ${categories.map((c) => `<li><a href="#${c.id}"><span class="cat-count" aria-label="${c.items.length} instruments">${c.items.length}</span><span class="cat-name">${esc(c.title)}</span></a></li>`).join('')}
-    </ul>
-  </div>
-</nav>
-
-<section class="section inv-section" aria-labelledby="inventory-title">
-  <div class="wrap">
-    ${heading({ eyebrow: 'Inventory', title: 'Primary testing equipment', id: 'inventory-title', lead: `${total} instruments in ${categories.length} test areas. Item numbers, ratings, ranges and makes follow the original SPS equipment list.` })}
-    <div class="inventory">
-      ${categories
-        .map(
-          (c, ci) => `<section class="inv-group reveal" id="${c.id}" aria-labelledby="${c.id}-title">
-        <header class="inv-head">
-          <span class="inv-i" aria-hidden="true">${pad(ci + 1)}</span>
-          <h3 id="${c.id}-title">${esc(c.title)}</h3>
-          <p class="inv-count">${c.items.length} instruments</p>
-        </header>
-        <div class="table-wrap" role="region" aria-label="${esc(c.title)}" tabindex="0">
-          <table class="data-table inv-table">
-            <thead><tr><th scope="col">No.</th><th scope="col">Equipment</th><th scope="col">Rating, range or make</th></tr></thead>
-            <tbody>${c.items
-              .map(
-                (i) => `<tr><td class="inv-no">${pad(i.n)}</td><th scope="row">${esc(i.name)}</th><td class="inv-spec" data-label="Rating, range or make">${i.spec ? esc(i.spec) : '<span class="inv-none">Not specified</span>'}</td></tr>`,
-              )
-              .join('')}</tbody>
-          </table>
-        </div>
-      </section>`,
-        )
-        .join('')}
+${crumbs(trail)}
+<section class="page-head simple" aria-labelledby="h1">
+  <div class="wrap page-head-grid">
+    <div class="page-head-copy">
+      ${eyebrow('Testing equipment')}
+      <h1 id="h1">Testing equipment</h1>
+      <p class="lead">The instruments we use for relay, breaker, transformer, instrument transformer and diagnostic testing — including Omicron CMC 356 and CPC 100 test sets — each linked to the services it supports.</p>
     </div>
   </div>
 </section>
-
-<section class="section section-stone" aria-labelledby="photos-title">
-  <div class="wrap">
-    ${heading({ eyebrow: 'Equipment photographs', title: 'From our equipment gallery', id: 'photos-title' })}
-    <div class="equip-photos">
-      ${photos.map((p) => `<figure class="equip-photo reveal">${img(p.key, { alt: p.alt, sizes: '(min-width: 900px) 30vw, 45vw' })}${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ''}</figure>`).join('')}
-    </div>
-  </div>
-</section>
-
-<section class="section section-white" id="relay-test-kits" aria-labelledby="relay-kits-title">
-  <div class="wrap split-2 align-start">
-    <div class="reveal">
-      ${heading({ eyebrow: 'Protection relay testing', title: 'Calibrated relay test kits', id: 'relay-kits-title', cls: 'sec-head-md' })}
-      <ul class="svc-list" role="list">${relayKits.items.slice(0, 2).map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
-      <a class="link-arrow" href="/services/#relay-test-kits">Full relay test kit details ${icon.arrow}</a>
-    </div>
-    <figure class="svc-figure contain reveal">${img('gallery/kit-01', { alt: 'OMICRON CMC 356 three-phase relay test set', sizes: '(min-width: 900px) 45vw, 100vw' })}</figure>
-  </div>
-</section>
-
-<section class="section section-ivory" id="rental" aria-labelledby="rental-title">
-  <div class="wrap split-2">
-    <figure class="svc-figure contain reveal">${img('services/test-set-rental', { alt: 'Three-phase relay test set', sizes: '(min-width: 900px) 45vw, 100vw' })}</figure>
-    <div class="reveal">
-      ${heading({ eyebrow: 'Rental', title: rental.title, id: 'rental-title', cls: 'sec-head-md' })}
-      <p class="lead">${esc(rental.items[0])}</p>
-      <a class="btn btn-solid" href="/contact/?service=rental#enquiry">Enquire about rental ${icon.arrow}</a>
-    </div>
-  </div>
-</section>
-${contactBand()}
+<div class="wrap section" style="padding-top:0">
+  <nav aria-label="Equipment categories" class="reveal" style="margin-bottom:clamp(40px,5vw,72px)"><ul class="tags">${categories.map((c) => `<li><a href="#${c.id}" style="text-decoration:none">${esc(c.title)}</a></li>`).join('')}</ul></nav>
+  ${cats}
+  <section class="eq-cat reveal" aria-labelledby="gallery">
+    <div class="eq-cat-head"><h2 id="gallery">From our equipment</h2></div>
+    <ul class="eq-gallery" role="list">${gallery}</ul>
+    <p class="fine" style="margin-top:12px">Product photographs as published on the SPS website.</p>
+  </section>
+</div>
+${ctaBand({ heading: 'Need a specific test performed?', text: 'Tell us the equipment and the test you need. We will confirm the instrument and approach.' })}
 `;
-    return page({ ...this, body, ogImage: 'equipment/eq-3' });
+    return page({ ...this, body, schema: [breadcrumbNode(trail)] });
   },
 };

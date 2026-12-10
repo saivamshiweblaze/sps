@@ -22,66 +22,47 @@ OUT = os.path.join(ROOT, "public", "assets", "img")
 # kind: photo  -> opaque photograph (webp + jpg fallback)
 #       cutout -> product shot / icon that may carry transparency (webp + png fallback)
 #       logo   -> customer logo: whitespace trimmed, height-normalised (webp + png fallback)
+DL = "source-original/download"
+
 IMAGES = [
     # Brand
-    ("brand/sps-logo", "logo.png", "cutout", [248]),
-    # Original photography from the live website
-    ("photo/substation-yard", f"{LIVE}/common/hero-bg.jpg", "photo", [800, 1280, 1920]),
-    ("photo/panel-technician", "operator.jpg", "photo", [640, 1000, 1332]),
-    ("photo/panel-multimeter", f"{LIVE}/top-services/relay.jpeg", "photo", [640, 1280]),
-    # Curated third-party photography (Wikimedia Commons; licences in
-    # source-photography/credits.json, fetched by tools/fetch-photography.py)
+    ("brand/sps-logo", f"{DL}/logo.png", "cutout", [248]),
+    # Credited third-party photography (Wikimedia Commons; licences in
+    # source-photography/credits.json). Unlicensed stock-like images from the old
+    # site are intentionally NOT processed (see docs/client-confirmation-register.md).
     *[(f"photography/{k}", f"source-photography/{k}.jpg", "photo", [640, 960, 1280, 1920]) for k in (
         "hv-circuit-breakers", "power-transformer-yard", "gis-420kv", "relay-panels",
         "scada-control-room", "switchyard-gantries", "aerial-breaker-bay", "transmission-sunset")],
-    # Original top-service icons (white line icons on transparent background)
-    ("icons/relay", "relay.png", "cutout", [160]),
-    ("icons/breaker", "breaker.png", "cutout", [160]),
-    ("icons/transformer", "energy.png", "cutout", [160]),
-    # Homepage equipment photographs
-    ("equipment/eq-1", "1.png", "cutout", [180]),
-    ("equipment/eq-2", "2.png", "cutout", [422]),
-    ("equipment/eq-3", "3.jpg", "photo", [600, 1156]),
-    ("equipment/eq-4", "4.png", "cutout", [150]),
-    ("equipment/eq-5", "5.png", "cutout", [283]),
-    ("equipment/eq-6", "6.png", "cutout", [225]),
-    # Services page photographs
-    ("services/relay-commissioning", f"{LIVE}/services/1.jpg", "photo", [520]),
-    ("services/numerical-relays", f"{LIVE}/services/2.png", "cutout", [477]),
-    ("services/retrofit-before-after", f"{LIVE}/services/5.png", "photo", [800]),
-    ("services/sas-control-room", f"{LIVE}/services/6-1.png", "photo", [270]),
-    ("services/sas-operator", f"{LIVE}/services/6-2.png", "photo", [277]),
-    ("services/sas-engineer", f"{LIVE}/services/6-3.jpg", "photo", [424]),
-    ("services/power-transformer", f"{LIVE}/services/7.png", "cutout", [577]),
-    ("services/engineering-drawings", f"{LIVE}/services/9.png", "photo", [361]),
-    ("services/energy-meter", f"{LIVE}/services/10.jpg", "photo", [573]),
-    ("services/training-session", f"{LIVE}/services/12.png", "photo", [565]),
-    ("services/thermal-camera", f"{LIVE}/services/13.jpeg", "photo", [800]),
-    ("services/test-set-rental", f"{LIVE}/services/14.png", "cutout", [548]),
-    # Services page "Calibrated Test Kits" gallery
-    *[(f"gallery/kit-{i:02d}", f"{LIVE}/services/s1/{i}.png", "cutout", []) for i in range(1, 11)],
-    # Customer logos (homepage slots 1-16). Slot 6 is SVG and copied as-is; slot 15
-    # is the static first frame of 15.svg, produced by tools/rasterize-svg.mjs.
-    ("customers/c01", "1-n.png", "logo", []),
-    ("customers/c02", "2-n.png", "logo", []),
-    ("customers/c03", "3-n.png", "logo", []),
-    ("customers/c04", "4-n.png", "logo", []),
-    ("customers/c05", "5-n.png", "logo", []),
-    ("customers/c07", "7-n.png", "logo", []),
-    ("customers/c08", "8-n.png", "logo", []),
-    ("customers/c09", "9-n.png", "logo", []),
-    ("customers/c10", "10-n.png", "logo", []),
-    ("customers/c11", "11-n.png", "logo", []),
-    ("customers/c12", "12-n.png", "logo", []),
-    ("customers/c13", "13.png", "logo", []),
-    ("customers/c14", "14.gif", "logo", []),
-    ("customers/c15", "source-original/derived/15-static-frame.png", "logo", []),
-    ("customers/c16", "16.gif", "logo", []),
+    # SPS equipment product photographs from the original website
+    ("equipment/omicron-cpc-100-cp-td1", f"{DL}/5.png", "cutout", [283]),
+    ("equipment/test-panel-meters-selector-switches", f"{DL}/3.jpg", "photo", [600, 1156]),
+    ("equipment/portable-test-instrument-case", f"{DL}/1.png", "cutout", [180]),
+    ("equipment/portable-test-instrument-case-front", f"{DL}/2.png", "cutout", [422]),
+    ("equipment/omicron-cmc-356-relay-test-set", f"{LIVE}/services/s1/1.png", "cutout", []),
+    ("equipment/fluke-multimeters", f"{LIVE}/services/s1/2.png", "cutout", []),
+    # Retrofit comparison (labelled original SPS image)
+    ("services/relay-retrofit-before-after", f"{LIVE}/services/5.png", "photo", [800]),
+    # Customer logos (original homepage slots 1-16)
+    ("customers/rgia-hyderabad-gmr", f"{DL}/1-n.png", "logo", []),
+    ("customers/ganpati-sugar-industries", f"{DL}/2-n.png", "logo", []),
+    ("customers/blue-star", f"{DL}/3-n.png", "logo", []),
+    ("customers/am-ns-india", f"{DL}/4-n.png", "logo", []),
+    ("customers/nava", f"{DL}/5-n.png", "logo", []),
+    ("customers/jindal-steel-power", f"{DL}/7-n.png", "logo", []),
+    ("customers/nutan-ispat-power", f"{DL}/8-n.png", "logo", []),
+    ("customers/sanvira", f"{DL}/9-n.png", "logo", []),
+    ("customers/enmas-india", f"{DL}/10-n.png", "logo", []),
+    ("customers/customer-logo-apt", f"{DL}/11-n.png", "logo", []),
+    ("customers/jakson", f"{DL}/12-n.png", "logo", []),
+    ("customers/amara-raja", f"{DL}/13.png", "logo", []),
+    ("customers/jindal-india-thermal-power", f"{DL}/14.gif", "logo", []),
+    ("customers/hindustan-unilever", "source-original/derived/15-static-frame.png", "logo", []),
+    ("customers/toshiba", f"{DL}/16.gif", "logo", []),
 ]
 
 COPIES = [
     # (output, source) — copied byte-for-byte
-    ("customers/c06.svg", "6-n.svg"),
+    ("customers/voltech.svg", f"{DL}/6-n.svg"),
     ("brand/favicon.ico", f"{LIVE}/common/favicon.ico"),
 ]
 

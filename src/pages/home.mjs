@@ -1,187 +1,210 @@
-import { hero, intro } from '../data/site.mjs';
-import { featured, overview, overviewGroups } from '../data/services.mjs';
-import { categories, photos, heading as equipmentHeading } from '../data/equipment.mjs';
-import { page, img, photo, credit, esc, heading, icon } from '../templates/layout.mjs';
-import { logoGrid, leadershipCareers, contactBand } from '../templates/components.mjs';
+import { company, contact, leadership, facts, navGroups, SITE_URL } from '../data/site.mjs';
+import { published, bySlug, serviceUrl } from '../data/services.mjs';
+import { customers } from '../data/customers.mjs';
+import { industries } from '../data/industries.mjs';
+import { photos } from '../data/equipment.mjs';
+import { page, esc, icon, img, photo, eyebrow, ctaBand, credit } from '../templates/layout.mjs';
+import { sld, drawingSheet } from '../templates/components.mjs';
 
-const total = categories.reduce((n, c) => n + c.items.length, 0);
-
-// Facts stated on the original Services page, shown as a static reference band.
-const specStrip = [
-  ['Control & relay panels', '400 V to 765 kV'],
-  ['AIS & GIS substations', 'Up to 765 kV'],
-  ['Protocols', 'IEC 61850 Ed1 & Ed2, DNP3.0, MODBUS, IEC 101/103/104'],
-  ['Calibrated primary test equipment', `${total} instruments`],
+// Hero legend: each service mapped to the bay element it acts on.
+const legend = [
+  ['protection-relay-testing', 'relay'],
+  ['substation-automation-scada', 'bcu'],
+  ['circuit-breaker-testing', 'cb'],
+  ['transformer-testing', 'tr'],
+  ['instrument-transformer-testing', 'ct'],
+  ['switchgear-testing-commissioning', 'lt'],
+  ['substation-generator-equipment-testing', 'gen'],
+  ['electrical-measurement-diagnostics', 'meter'],
+  ['power-system-studies', ''],
+  ['customer-training', ''],
 ];
+const legendShort = {
+  'protection-relay-testing': 'Protection relays',
+  'substation-automation-scada': 'SAS & SCADA',
+  'circuit-breaker-testing': 'Circuit breakers',
+  'transformer-testing': 'Transformers',
+  'instrument-transformer-testing': 'CT & PT',
+  'switchgear-testing-commissioning': 'LT & HT switchgear',
+  'substation-generator-equipment-testing': 'Switchyard & generator',
+  'electrical-measurement-diagnostics': 'Meters & diagnostics',
+  'power-system-studies': 'Power system studies',
+  'customer-training': 'Customer training',
+};
 
-// Home shows the opening sentence of each statement; About carries the full text.
-const firstSentence = (t) => t.slice(0, t.indexOf('. ') + 1) || t;
-const pad = (n) => String(n).padStart(2, '0');
-// True when the original sentence only restates the short title (e.g. "Thermography.")
-const letters = (s) => s.toLowerCase().replace(/[^a-z]/g, '');
-const same = (a, b) => letters(a) === letters(b);
-// True when a featured card above already shows this sentence (or starts with it)
-const shownAbove = (text) => featured.some((f) => letters(f.summary).startsWith(letters(text)));
-
-function serviceGroups() {
-  let k = 0;
-  return overviewGroups
-    .map((g, gi) => {
-      const rows = [
-        ...g.lines.map((n) => overview.find((o) => o.n === n)),
-        ...(g.extra || []),
-      ];
-      return `<section class="sg reveal" aria-labelledby="sg-${g.id}">
-      <header class="sg-head">
-        <p class="sg-index" aria-hidden="true">${pad(gi + 1)}</p>
-        <h3 id="sg-${g.id}">${esc(g.title)}</h3>
-        <p class="sg-count">${rows.length} ${rows.length === 1 ? 'service' : 'services'}</p>
-      </header>
-      <ol class="sg-list" role="list">
-        ${rows
-          .map(
-            (s) => `<li><a class="sg-item" href="${s.href}">
-          <span class="sg-n" aria-hidden="true">${pad(++k)}</span>
-          <span class="sg-body"><span class="sg-title">${esc(s.title)}</span>${same(s.title, s.text) || shownAbove(s.text) ? '' : `<span class="sg-text">${esc(s.text)}</span>`}</span>
-          ${icon.arrow}
-        </a></li>`,
-          )
-          .join('')}
-      </ol>
-    </section>`;
+export function logoGrid(list = customers) {
+  return `<ul class="logos" role="list">${list
+    .map((c) => {
+      const im = c.svg
+        ? `<img src="/assets/img/${c.svg}" width="${c.w}" height="${c.h}" alt="${esc(c.name)}" loading="lazy" decoding="async">`
+        : img(c.key, { alt: c.name, sizes: '170px' });
+      return `<li${c.tall ? ' class="scale-up"' : ''}>${im}</li>`;
     })
-    .join('');
+    .join('')}</ul>`;
 }
 
 export default {
   path: '/',
   active: 'home',
-  title: 'SPS Engineering Solutions | Protection Relay Testing, Substation Automation & Engineering, Hyderabad',
+  title: 'Electrical Testing & Commissioning, Hyderabad | SPS Engineering',
   description:
-    'SPS Engineering Solutions, Hyderabad: testing and commissioning of numerical protection relays, substation automation (SAS), substation equipment testing, O&M contracts and electrical substation engineering up to 765 kV.',
+    'Protection relay testing, SAS & SCADA, and substation equipment testing and commissioning from 400 V to 765 kV. SPS Engineering Solutions, Hyderabad.',
+  og: 'home',
   render() {
+    const tags = {};
+    legend.forEach(([, el], i) => { if (el) tags[el] = String(i + 1).padStart(2, '0'); });
+
+    const legendHtml = legend
+      .map(([slug, el], i) => `<li><a href="${serviceUrl(slug)}"${el ? ` data-k="${el}"` : ''}><span class="n">${String(i + 1).padStart(2, '0')}</span><span>${esc(legendShort[slug])}</span>${icon.arrow}</a></li>`)
+      .join('');
+
+    const schedule = navGroups
+      .map((grp) => {
+        const list = published.filter((s) => s.group === grp.id);
+        return `<div class="schedule-group g-${grp.id} reveal">
+  <h3>${esc(grp.label)} <span class="label">${String(list.length).padStart(2, '0')}</span></h3>
+  <ul>${list
+    .map((s) => `<li><a href="${serviceUrl(s.slug)}"><span class="n">${String(published.indexOf(s) + 1).padStart(2, '0')}</span><span class="t">${esc(s.name)}</span>${icon.arrow}<span class="d">${esc(s.short)}</span></a></li>`)
+    .join('')}</ul>
+</div>`;
+      })
+      .join('');
+
+    const relay = bySlug['protection-relay-testing'];
+    const sas = bySlug['substation-automation-scada'];
+    const kits = [
+      [photos.cmc356, 'Three-phase relay test set', 'OMICRON CMC 356'],
+      [photos.cpc100, 'Primary & multifunction test kit', 'OMICRON CPC 100 · CP TD1'],
+      [photos.caseKit2, 'Portable field test instruments', 'Breaker, winding & ratio testing'],
+      [photos.multimeters, 'Multimeters', 'Fluke'],
+    ];
+
     const body = `
-<section class="hero" id="home" aria-labelledby="hero-title">
-  <div class="hero-media">${img('photo/substation-yard', { alt: '', eager: true, sizes: '100vw' })}</div>
-  <div class="wrap hero-inner">
-    <p class="eyebrow eyebrow-light"><span class="rule" aria-hidden="true"></span>Protection · Testing · Automation · Engineering</p>
-    <h1 id="hero-title" class="hero-title">${hero.titleLines.map((l) => `<span>${esc(l)}</span>`).join(' ')}</h1>
-    <p class="hero-lead">${esc(hero.lead)} <em>${esc(hero.quote)}</em> ${esc(hero.tail)}.</p>
-    <div class="btn-row">
-      <a class="btn btn-light btn-lg" href="/services/">Explore Our Services ${icon.arrow}</a>
-      <a class="btn btn-ghost btn-lg" href="/contact/">Contact Our Team</a>
-    </div>
-  </div>
-  <div class="hero-strip">
-    <dl class="wrap spec-strip">
-      ${specStrip.map(([k, v], i) => `<div><dt><span class="spec-i" aria-hidden="true">${pad(i + 1)}</span>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}
-    </dl>
-  </div>
-</section>
-
-<section class="section section-ivory" id="about" aria-labelledby="intro-title">
-  <div class="wrap intro-grid">
-    <div class="intro-lead reveal">
-      ${heading({ eyebrow: 'Who we are', title: 'About SPS Engineering Solutions', id: 'intro-title', cls: 'sec-head-xl' })}
-      ${photo('photo/panel-technician', { alt: 'Technician working on an electrical distribution panel with a tablet', sizes: '(min-width: 1000px) 40vw, 100vw', cls: 'intro-figure' })}
-    </div>
-    <ol class="statements" role="list">
-      ${intro.statements
-        .filter((s) => s.id !== 'leading')
-        .map(
-          (s, i) => `<li class="statement reveal" id="${s.id}">
-        <span class="statement-n" aria-hidden="true">${pad(i + 1)}</span>
-        <div><h3>${esc(s.title)}</h3><p>${esc(firstSentence(s.text))}</p></div>
-      </li>`,
-        )
-        .join('')}
-      <li class="statement-more reveal"><a class="link-arrow" href="/about/">Mission, vision and leadership ${icon.arrow}</a></li>
-    </ol>
-  </div>
-</section>
-
-<section class="section section-slate" id="top-services" aria-labelledby="top-services-title">
-  <div class="wrap">
-    <div class="split-head">
-      ${heading({ eyebrow: 'Core capability', title: 'Our Top Services', id: 'top-services-title', cls: 'on-dark' })}
-      <a class="link-arrow" href="/services/">All services ${icon.arrow}</a>
-    </div>
-    <div class="featured">
-      ${featured
-        .map(
-          (f, i) => `<article class="feat reveal">
-        <a class="feat-link" href="${f.href}" aria-labelledby="feat-${i}">
-          <div class="feat-media">${img(f.image, { alt: f.imageAlt, sizes: '(min-width: 900px) 30vw, 100vw' })}</div>
-          <div class="feat-body">
-            <img class="feat-icon" src="/assets/img/${f.icon}-160.webp" width="56" height="56" alt="" loading="lazy">
-            <p class="feat-n" aria-hidden="true">${pad(i + 1)}</p>
-            <h3 id="feat-${i}">${esc(f.title)}</h3>
-            <p>${esc(f.summary)}</p>
-            <span class="feat-cta">View technical details ${icon.arrow}</span>
-          </div>
-        </a>
-        ${credit(f.image, { cls: 'credit-overlay' })}
-      </article>`,
-        )
-        .join('')}
-    </div>
-  </div>
-</section>
-
-<section class="section" id="services" aria-labelledby="services-title">
-  <div class="wrap">
-    <div class="services-top">
-      ${heading({
-        eyebrow: 'Complete service range',
-        title: 'Services We Offer',
-        id: 'services-title',
-        lead: 'Every service line, grouped by discipline. Select any service to open its full technical detail on the Services page.',
-      })}
-    </div>
-    <div class="service-groups">${serviceGroups()}</div>
-  </div>
-</section>
-
-<section class="section section-stone" id="equipment" aria-labelledby="equipment-title">
-  <div class="wrap">
-    <div class="split-head">
-      ${heading({ eyebrow: 'Testing equipment', title: equipmentHeading, id: 'equipment-title', lead: `${total} calibrated primary test instruments, grouped by test area.` })}
-      <a class="btn btn-outline" href="/testing-equipment/">Full equipment inventory ${icon.arrow}</a>
-    </div>
-    <div class="equip-home">
-      <div class="equip-home-photos reveal">
-        ${photo(photos[1].key, { alt: photos[1].alt, sizes: '(min-width: 1000px) 40vw, 100vw', cls: 'eh-main' })}
-        <figure class="eh-cut"><div class="eh-cut-img">${img(photos[0].key, { alt: photos[0].alt, sizes: '160px' })}</div><figcaption>${esc(photos[0].caption)}</figcaption></figure>
+<section class="hero" aria-labelledby="hero-h">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      ${eyebrow(`${company.city}, India — ${company.tagline}`)}
+      <h1 id="hero-h">Electrical testing and commissioning, <em>from relay to switchyard.</em></h1>
+      <p class="lead">${esc(company.name)} tests and commissions protection relays, substation automation and SCADA, and substation equipment from ${facts.voltageRange.from} to ${facts.voltageRange.to} — for power generation, transmission, distribution and industry.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/contact/#enquiry">Request a quote ${icon.arrow}</a>
+        <a class="btn btn-line" href="${contact.phone.href}">${icon.phone} ${esc(contact.phone.display)}</a>
       </div>
-      <ul class="equip-cats" role="list">
-        ${categories
-          .map(
-            (c) => `<li class="equip-cat reveal">
-          <a href="/testing-equipment/#${c.id}">
-            <span class="ec-body"><span class="ec-title">${esc(c.title)} <span class="ec-count">${c.items.length} instruments</span></span><span class="ec-items">${c.items.map((i) => esc(i.name)).join(' · ')}</span></span>
-            ${icon.arrow}
-          </a>
-        </li>`,
-          )
-          .join('')}
-      </ul>
+      <dl class="spec-rail">
+        <div><dt class="label">Voltage range</dt><dd>${facts.voltageRange.from} – ${facts.voltageRange.to}</dd></div>
+        <div><dt class="label">Substations</dt><dd>AIS &amp; GIS</dd></div>
+        <div><dt class="label">IEC 61850</dt><dd>Edition 1 &amp; 2</dd></div>
+        <div><dt class="label">Leadership</dt><dd>Ex General Electric</dd></div>
+      </dl>
+    </div>
+    <div class="hero-bay bay">
+      ${drawingSheet(sld({ tags }))}
+      <h2 class="sr-only">Services by equipment</h2>
+      <ol class="bay-legend">${legendHtml}</ol>
     </div>
   </div>
 </section>
 
-<section class="section section-ivory" id="customers" aria-labelledby="customers-title">
+<section class="band" aria-labelledby="band-h">
+  <div class="band-media">${img('photography/aerial-breaker-bay', { alt: '', sizes: '100vw' })}</div>
+  <p class="credit">${credit('photography/aerial-breaker-bay')}</p>
   <div class="wrap">
-    <div class="split-head">
-      ${heading({ eyebrow: 'Experience', title: 'Our Customers', id: 'customers-title' })}
-      <a class="btn btn-outline" href="/customers/">Customers &amp; sectors ${icon.arrow}</a>
+    ${eyebrow('Secondary systems · Primary equipment')}
+    <h2 id="band-h">From secondary systems to primary equipment — tested, commissioned and documented.</h2>
+    <div class="vscale" aria-label="Voltage range ${facts.voltageRange.from} to ${facts.voltageRange.to}">
+      <ol><li class="end">${facts.voltageRange.from}</li><li>11 kV</li><li>33 kV</li><li>132 kV</li><li>220 kV</li><li class="end">${facts.voltageRange.to}</li></ol>
     </div>
-    ${logoGrid()}
   </div>
 </section>
 
-${leadershipCareers()}
-${contactBand()}
+<section class="section" aria-labelledby="svc-h">
+  <div class="wrap">
+    <header class="sec-head">
+      ${eyebrow('Services', '01')}
+      <h2 id="svc-h">What we test and commission</h2>
+      <p class="lead">Each service has its own page with scope, supported makes and protocols, and the test equipment used.</p>
+    </header>
+    <div class="schedule">${schedule}</div>
+  </div>
+</section>
+
+<section class="section bg-white hairline-top" aria-labelledby="pa-h">
+  <div class="wrap split">
+    <div class="split-media reveal">${photo(relay.image.key, { alt: relay.image.alt, cls: 'ph-4x5', sizes: '(min-width: 900px) 45vw, 100vw' })}</div>
+    <div class="split-body reveal">
+      ${eyebrow('Protection & automation', '02')}
+      <h2 id="pa-h">Relay testing and SAS, led from the protection field.</h2>
+      <p class="lead" style="margin:20px 0 32px">Numerical relay testing, relay coordination and setting recommendations; Substation Automation Systems, SCADA and Bay Control Units — the secondary systems that decide how a substation behaves.</p>
+      <dl class="plate">
+        <div><dt class="label">Relay makes</dt><dd><ul class="tags">${relay.makes.map((m) => `<li>${esc(m)}</li>`).join('')}</ul></dd></div>
+        <div><dt class="label">Protocols</dt><dd><ul class="tags">${['IEC 61850 Ed 1', 'IEC 61850 Ed 2', 'Modbus', 'DNP3.0', 'IEC 101', 'IEC 103', 'IEC 104'].map((m) => `<li>${m}</li>`).join('')}</ul></dd></div>
+        <div><dt class="label">Relay test set</dt><dd>OMICRON CMC 356, three-phase numerical secondary injection</dd></div>
+        <div><dt class="label">SAS scope</dt><dd>SAS · SCADA · Bay Control Units · Gateway to Load Dispatch Centre</dd></div>
+      </dl>
+      <div class="btn-row" style="margin-top:32px">
+        <a class="link-arrow" href="${serviceUrl(relay.slug)}">Protection relay testing ${icon.arrow}</a>
+        <a class="link-arrow" href="${serviceUrl(sas.slug)}">SAS &amp; SCADA ${icon.arrow}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="eq-h">
+  <div class="wrap">
+    <header class="sec-head">
+      ${eyebrow('Testing equipment', '03')}
+      <h2 id="eq-h">Our own test equipment, matched to each service</h2>
+      <a class="sec-link link-arrow" href="/testing-equipment/">Full equipment list ${icon.arrow}</a>
+    </header>
+    <ul class="kit-row reveal" role="list">${kits
+      .map(([p, t, s]) => `<li class="kit"><div class="kit-img">${img(p.key, { alt: p.alt, sizes: '(min-width: 900px) 25vw, 50vw' })}</div><div class="kit-cap"><p class="t">${esc(t)}</p><p class="s mono">${esc(s)}</p></div></li>`)
+      .join('')}</ul>
+  </div>
+</section>
+
+<section class="section bg-white hairline-top" aria-labelledby="ind-h">
+  <div class="wrap">
+    <header class="sec-head">
+      ${eyebrow('Industries', '04')}
+      <h2 id="ind-h">Utilities, power plants and heavy industry</h2>
+      <a class="sec-link link-arrow" href="/industries/">Industries we serve ${icon.arrow}</a>
+    </header>
+    <ol class="ind-list reveal">${industries.map((d, i) => `<li><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="t">${esc(d.name)}</span></li>`).join('')}</ol>
+    <div style="margin-top:clamp(56px,7vw,96px)">
+      <header class="sec-head" style="margin-bottom:32px">
+        ${eyebrow('Customers', '05')}
+        <h2>Organisations we have worked with</h2>
+        <a class="sec-link link-arrow" href="/customers/">All customers ${icon.arrow}</a>
+      </header>
+      <div class="reveal">${logoGrid(customers.filter((c) => !c.verify).slice(0, 12))}</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="lead-h">
+  <div class="wrap leader">
+    <div class="leader-name reveal">
+      ${eyebrow('Leadership', '06')}
+      <h2 id="lead-h" class="sr-only">Leadership</h2>
+      <p class="big">${esc(leadership.name)}</p>
+      <p class="label" style="margin-top:12px">${esc(leadership.role)}</p>
+    </div>
+    <div class="leader-body reveal">
+      <dl class="plate">
+        ${leadership.facts.map((f, i) => `<div><dt class="label">${i ? 'Experience' : 'Background'}</dt><dd>${esc(f)}</dd></div>`).join('')}
+        <div><dt class="label">Reporting</dt><dd>${esc(facts.reports)}</dd></div>
+      </dl>
+      <p style="margin-top:28px"><a class="link-arrow" href="/about/">About SPS Engineering Solutions ${icon.arrow}</a></p>
+    </div>
+  </div>
+</section>
+
+${ctaBand()}
 `;
-    return page({ ...this, body });
+    return page({
+      ...this,
+      body,
+      schema: [{ '@type': 'WebSite', '@id': `${SITE_URL}/#website`, url: `${SITE_URL}/`, name: company.name, inLanguage: 'en-IN', publisher: { '@id': `${SITE_URL}/#organization` } }],
+    });
   },
 };
