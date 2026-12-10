@@ -74,7 +74,7 @@ function render(s) {
 <div class="split" style="align-items:center">
   <div class="split-media">${panelDiagram()}</div>
   <div class="split-body">
-    <ol class="scope">
+    <ol class="scope scope-stack">
       <li><span class="term">01 · Relay &amp; metering</span><span class="desc">Protection relays, meters and control — see <a href="${serviceUrl('protection-relay-testing')}">relay testing</a> and <a href="${serviceUrl('electrical-measurement-diagnostics')}">meter testing</a>.</span></li>
       <li><span class="term">02 · Breaker</span><span class="desc">ACB or VCB — see <a href="${serviceUrl('circuit-breaker-testing')}">circuit breaker testing</a>.</span></li>
       <li><span class="term">03 · Cable &amp; CT/PT</span><span class="desc">Terminations and instrument transformers — see <a href="${serviceUrl('instrument-transformer-testing')}">CT &amp; PT testing</a>.</span></li>

@@ -231,9 +231,9 @@ export const services = [
     eyebrow: 'Routine tests · Diagnostics · Oil',
     title: 'Transformer Testing: Tan Delta, SFRA, PD & Oil | SPS',
     description:
-      'Transformer routine tests, Tan Delta, SFRA, DFRA, Partial Discharge (PD), transformer oil tests and oil filtration. SPS Engineering Solutions, Hyderabad.',
+      'Transformer routine tests, Tan Delta, SFRA, DFRA, Partial Discharge (PD), transformer oil testing and oil filtration. SPS Engineering Solutions, Hyderabad.',
     lead:
-      'All routine tests, Tan Delta, SFRA, DFRA and Partial Discharge (PD) testing, plus transformer oil tests and oil filtration — for power transformers, ICTs, generator transformers and auxiliary transformers.',
+      'All routine tests, Tan Delta, SFRA, DFRA and Partial Discharge (PD) testing, plus transformer oil testing and oil filtration — for power transformers, ICTs, generator transformers and auxiliary transformers.',
     keywords: { primary: 'transformer testing', secondary: ['tan delta test', 'SFRA testing', 'partial discharge testing', 'transformer oil testing', 'oil filtration'] },
     sld: ['tr'],
     image: { key: 'photography/power-transformer-yard', alt: 'Oil-filled power transformer with bushings and radiators in a substation yard' },
@@ -243,7 +243,7 @@ export const services = [
       { term: 'SFRA', text: 'Sweep frequency response analysis: the winding response is compared with a reference to reveal mechanical movement or deformation.' },
       { term: 'DFRA', text: 'DFRA testing, scoped to the transformer and your requirement.' },
       { term: 'Partial Discharge (PD)', text: 'Partial discharge measurement to identify localised insulation defects.' },
-      { term: 'Transformer oil tests', text: 'Testing of transformer insulating oil.' },
+      { term: 'Transformer oil testing', text: 'Testing of transformer insulating oil.' },
       { term: 'Oil filtration', text: 'Filtration of transformer oil.' },
     ],
     sections: [
@@ -264,7 +264,7 @@ export const services = [
     ],
     equipment: [1, 5, 6, 29, 26, 10, 3],
     faqs: [
-      { q: 'Which transformer tests do you carry out?', a: 'All routine tests, Tan Delta, SFRA, DFRA and Partial Discharge (PD) testing, transformer oil tests and oil filtration.' },
+      { q: 'Which transformer tests do you carry out?', a: 'All routine tests, Tan Delta, SFRA, DFRA and Partial Discharge (PD) testing, transformer oil testing and oil filtration.' },
       { q: 'Which transformers do you test?', a: 'Power transformers, ICT/generator transformers and auxiliary transformers.' },
     ],
     related: ['instrument-transformer-testing', 'substation-generator-equipment-testing', 'circuit-breaker-testing', 'electrical-measurement-diagnostics'],

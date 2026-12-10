@@ -2,16 +2,27 @@
   "name": "sps-engineering-solutions-website",
   "version": "1.0.0",
   "private": true,
-  "description": "Redesigned website for SPS Engineering Solutions, Hyderabad (static, zero runtime dependencies).",
+  "description": "SPS Engineering Solutions website: static pages (zero-dependency generator) plus one Vercel Function for enquiries.",
   "type": "module",
   "scripts": {
     "images": "node tools/rasterize-svg.mjs && python tools/optimize-images.py",
     "build": "node src/build.mjs",
     "serve": "node src/serve.mjs",
     "start": "node src/build.mjs && node src/serve.mjs",
-    "qa": "node tests/qa.mjs"
+    "qa": "node tests/qa.mjs",
+    "og": "node tools/og-images.mjs",
+    "test": "node --test tests/unit/*.test.mjs",
+    "check": "node tests/content-coverage.mjs"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@vercel/functions": "^3.12.3",
+    "resend": "^6.43.1"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "lighthouse": "^12.8.2"
   }
 }

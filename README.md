@@ -1,42 +1,35 @@
-# SPS Engineering Solutions — website redesign
+# SPS Engineering Solutions: website
 
-Static multi-page site, built with a zero-dependency Node script.
+Website for **spsserviceshyd.in**: electrical testing and commissioning, protection relay testing, substation automation (SAS) and SCADA, Hyderabad.
 
-## Run locally
+It is a static site produced by a small Node generator, plus one Vercel Function for the enquiry form.
 
+```bash
+npm install
+npm run build                      # → dist/
+ENQUIRY_DRY_RUN=1 npm run serve    # → http://localhost:4173
+npm test && npm run check          # unit tests + content coverage
+npm run qa -- --shots              # browser QA (needs the preview running)
 ```
-npm start          # builds to dist/ and serves http://localhost:4173
-```
 
-Requires Node ≥ 18. No `npm install` is needed.
+## Layout
 
-| Command | What it does |
+| Path | What |
 |---|---|
-| `npm run build` | Render `src/` → `dist/` |
-| `npm run serve` | Serve `dist/` on port 4173 (`PORT=…` to change) |
-| `npm run images` | Regenerate optimised images from the originals and `source-photography/` (needs Python + Pillow, and Playwright for the SVG frame) |
-| `python tools/fetch-photography.py` | Re-download the 8 credited Wikimedia Commons photos and rewrite `source-photography/credits.json` from Commons licence metadata (only needed if the set changes) |
-| `npm run qa` | Browser QA (needs Playwright; server must be running). Add `-- --shots` for screenshots. |
-| `node tests/content-check.mjs` | Verify original text is preserved |
+| `src/data/` | Content. `services.mjs` (status: mandatory / confirmed / pending), `site.mjs` (contacts, nav), `equipment.mjs`, `industries.mjs`, `customers.mjs` |
+| `src/pages/`, `src/templates/` | Page renderers; layout, SLD and panel-diagram components |
+| `src/styles/main.css`, `src/scripts/main.js` | Precision Grid styles; progressive-enhancement script |
+| `api/enquiry.js`, `lib/enquiry.mjs` | Enquiry endpoint (Resend) and its testable logic |
+| `public/` | Fonts, optimised images, OG images, icons |
+| `tools/` | Image optimisation, SVG rasterising, OG image generation |
+| `tests/` | Unit tests, content coverage, Playwright and axe QA |
+| `source-original/`, `source-photography/` | Original downloaded site and third-party photo sources with credits |
 
-## Deploy
+## Documentation
 
-Upload the contents of `dist/` to any static host. Pages are folder routes (`/services/index.html`), so `/services/` and `/services` both work on standard hosts. `404.html` is included.
-
-## Structure
-
-```
-src/data/        content (single source of truth, transcribed from the original site)
-src/templates/   layout (head/SEO, header, footer, image helper) and shared components
-src/pages/       one module per page
-src/styles/      main.css (design tokens in :root)
-src/scripts/     main.js (progressive enhancement only)
-public/assets/   optimised images + images.json (generated)
-tools/           image pipeline
-tests/           browser QA + content check
-docs/            content inventory, asset + photography manifests, design system, QA checklist, screenshots
-source-original/ original HTML pages and live-site assets (read-only reference)
-source-photography/ third-party photos as downloaded + credits.json (licence record; read-only)
-```
-
-The original downloaded files in this folder (`*.png`, `*.gif`, `*.svg`, `*.css`, `bootstrap.bundle.js.download`) are left untouched.
+- `docs/redevelopment-blueprint.md`: Phase 1 audit and plan
+- `docs/design-system.md`: tokens, type, components, homepage directions
+- `docs/deployment.md`: architecture, Vercel and Resend setup, Search Console
+- `docs/client-confirmation-register.md`: **open questions for SPS**, and what the site does meanwhile
+- `docs/qa/qa-report.md`: measured QA results
+- `docs/content-inventory.md`, `docs/photography-manifest.md`: source content and image licences

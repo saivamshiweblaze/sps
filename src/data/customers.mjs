@@ -13,6 +13,7 @@ export const customers = [
   { key: 'customers/nutan-ispat-power', name: 'Nutan Ispat & Power Pvt. Ltd.' },
   { key: 'customers/sanvira', name: 'Sanvira' },
   { key: 'customers/enmas-india', name: 'Enmas India' },
+  // Not published until the client identifies this customer (register Q32).
   { key: 'customers/customer-logo-apt', name: 'Customer logo: oval “apt” monogram (name to be confirmed)', verify: true, tall: true },
   { key: 'customers/jakson', name: 'Jakson' },
   { key: 'customers/amara-raja', name: 'Amara Raja', tall: true },

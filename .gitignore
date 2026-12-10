@@ -21,3 +21,6 @@ Desktop.ini
 .vscode/
 .idea/
 __pycache__/
+
+# Vercel
+.vercel/

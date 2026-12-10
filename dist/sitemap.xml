@@ -1,9 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://spsserviceshyd.in/</loc><lastmod>2026-10-10</lastmod></url>
-  <url><loc>https://spsserviceshyd.in/about/</loc><lastmod>2026-10-10</lastmod></url>
-  <url><loc>https://spsserviceshyd.in/services/</loc><lastmod>2026-10-10</lastmod></url>
-  <url><loc>https://spsserviceshyd.in/testing-equipment/</loc><lastmod>2026-10-10</lastmod></url>
-  <url><loc>https://spsserviceshyd.in/customers/</loc><lastmod>2026-10-10</lastmod></url>
-  <url><loc>https://spsserviceshyd.in/contact/</loc><lastmod>2026-10-10</lastmod></url>
+  <url><loc>https://spsserviceshyd.in/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://spsserviceshyd.in/services/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://spsserviceshyd.in/services/protection-relay-testing/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://spsserviceshyd.in/services/substation-automation-scada/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://spsserviceshyd.in/services/circuit-breaker-testing/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://spsserviceshyd.in/services/transformer-testing/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://spsserviceshyd.in/services/instrument-transformer-testing/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://spsserviceshyd.in/services/switchgear-testing-commissioning/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://spsserviceshyd.in/services/substation-generator-equipment-testing/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://spsserviceshyd.in/services/electrical-measurement-diagnostics/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://spsserviceshyd.in/services/power-system-studies/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://spsserviceshyd.in/services/customer-training/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://spsserviceshyd.in/testing-equipment/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://spsserviceshyd.in/industries/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://spsserviceshyd.in/customers/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://spsserviceshyd.in/about/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://spsserviceshyd.in/contact/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://spsserviceshyd.in/privacy/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://spsserviceshyd.in/credits/</loc><lastmod>2026-12-10</lastmod></url>
 </urlset>

@@ -29,9 +29,20 @@
       megaBtn.setAttribute('aria-expanded', String(open));
       mega.classList.toggle('is-open', open);
     };
-    megaBtn.addEventListener('click', () => set(megaBtn.getAttribute('aria-expanded') !== 'true'));
+    let hoverOpenedAt = 0;
+    // A click right after hover opened the menu should not immediately close it.
+    megaBtn.addEventListener('click', () => {
+      const open = megaBtn.getAttribute('aria-expanded') === 'true';
+      if (open && performance.now() - hoverOpenedAt < 600) return;
+      set(!open);
+    });
     const fine = matchMedia('(hover: hover) and (pointer: fine)');
-    const enter = () => { if (fine.matches) { clearTimeout(closeTimer); set(true); } };
+    const enter = () => {
+      if (!fine.matches) return;
+      clearTimeout(closeTimer);
+      if (megaBtn.getAttribute('aria-expanded') !== 'true') hoverOpenedAt = performance.now();
+      set(true);
+    };
     const leave = () => { if (fine.matches) closeTimer = setTimeout(() => set(false), 180); };
     [megaItem, mega].forEach((el) => { el.addEventListener('mouseenter', enter); el.addEventListener('mouseleave', leave); });
     document.addEventListener('keydown', (e) => {
@@ -117,9 +128,13 @@
       err.textContent = msg;
       err.hidden = !msg;
     };
-    Object.keys(rules).forEach((f) => form.elements[f].addEventListener('blur', () => {
-      if (form.elements[f].value || form.elements[f].getAttribute('aria-invalid') === 'true') showError(f, rules[f](form.elements[f].value));
-    }));
+    // Errors appear on blur and clear while typing. Clearing on input (not blur) keeps the
+    // layout still when the user moves from a corrected field to the Send button.
+    Object.keys(rules).forEach((f) => {
+      const el = form.elements[f];
+      el.addEventListener('blur', () => { if (el.value && el.getAttribute('aria-invalid') !== 'true') { const m = rules[f](el.value); if (m) showError(f, m); } });
+      el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true' && !rules[f](el.value)) showError(f, ''); });
+    });
 
     const say = (html, isError) => {
       status.hidden = false;

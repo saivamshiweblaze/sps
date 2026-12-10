@@ -1,0 +1,213 @@
+{
+  "base": "http://localhost:4173",
+  "date": "2026-12-10T14:13:22.479Z",
+  "pages": 19,
+  "widths": [
+    360,
+    390,
+    768,
+    1024,
+    1280,
+    1440,
+    1920
+  ],
+  "axe": {
+    "/": [],
+    "/services/": [],
+    "/services/protection-relay-testing/": [],
+    "/services/substation-automation-scada/": [],
+    "/services/circuit-breaker-testing/": [],
+    "/services/transformer-testing/": [],
+    "/services/instrument-transformer-testing/": [],
+    "/services/switchgear-testing-commissioning/": [],
+    "/services/substation-generator-equipment-testing/": [],
+    "/services/electrical-measurement-diagnostics/": [],
+    "/services/power-system-studies/": [],
+    "/services/customer-training/": [],
+    "/testing-equipment/": [],
+    "/industries/": [],
+    "/customers/": [],
+    "/about/": [],
+    "/contact/": [],
+    "/privacy/": [],
+    "/credits/": []
+  },
+  "checks": [
+    {
+      "page": "/",
+      "title": "Electrical Testing & Commissioning, Hyderabad | SPS Engineering",
+      "ldTypes": [
+        "ProfessionalService",
+        "WebSite"
+      ]
+    },
+    {
+      "page": "/services/",
+      "title": "Electrical Testing & Commissioning Services | SPS Engineering",
+      "ldTypes": [
+        "ProfessionalService",
+        "BreadcrumbList",
+        "ItemList"
+      ]
+    },
+    {
+      "page": "/services/protection-relay-testing/",
+      "title": "Protection Relay Testing | ABB, Siemens, GE, SEL | SPS",
+      "ldTypes": [
+        "ProfessionalService",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ]
+    },
+    {
+      "page": "/services/substation-automation-scada/",
+      "title": "Substation Automation (SAS) & SCADA Commissioning | SPS",
+      "ldTypes": [
+        "ProfessionalService",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ]
+    },
+    {
+      "page": "/services/circuit-breaker-testing/",
+      "title": "Circuit Breaker Testing: ACB, VCB, SF6 | SPS Engineering",
+      "ldTypes": [
+        "ProfessionalService",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ]
+    },
+    {
+      "page": "/services/transformer-testing/",
+      "title": "Transformer Testing: Tan Delta, SFRA, PD & Oil | SPS",
+      "ldTypes": [
+        "ProfessionalService",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ]
+    },
+    {
+      "page": "/services/instrument-transformer-testing/",
+      "title": "CT & PT Testing with Omicron CT Analyser | SPS Engineering",
+      "ldTypes": [
+        "ProfessionalService",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ]
+    },
+    {
+      "page": "/services/switchgear-testing-commissioning/",
+      "title": "LT & HT Switchgear Testing & Commissioning | SPS",
+      "ldTypes": [
+        "ProfessionalService",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ]
+    },
+    {
+      "page": "/services/substation-generator-equipment-testing/",
+      "title": "Substation Equipment Testing and Commissioning | SPS",
+      "ldTypes": [
+        "ProfessionalService",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ]
+    },
+    {
+      "page": "/services/electrical-measurement-diagnostics/",
+      "title": "Energy Meter Testing, Thermography & Harmonics | SPS",
+      "ldTypes": [
+        "ProfessionalService",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ]
+    },
+    {
+      "page": "/services/power-system-studies/",
+      "title": "Power System Studies: Relay Coordination & Arc Flash | SPS",
+      "ldTypes": [
+        "ProfessionalService",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ]
+    },
+    {
+      "page": "/services/customer-training/",
+      "title": "Protection, Testing & SAS Training | SPS Engineering",
+      "ldTypes": [
+        "ProfessionalService",
+        "BreadcrumbList",
+        "Service",
+        "FAQPage"
+      ]
+    },
+    {
+      "page": "/testing-equipment/",
+      "title": "Electrical Testing Equipment: Omicron CPC 100, CMC 356 | SPS",
+      "ldTypes": [
+        "ProfessionalService",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "page": "/industries/",
+      "title": "Industries We Serve: Power, Utilities & Heavy Industry | SPS",
+      "ldTypes": [
+        "ProfessionalService",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "page": "/customers/",
+      "title": "Customers | SPS Engineering Solutions, Hyderabad",
+      "ldTypes": [
+        "ProfessionalService",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "page": "/about/",
+      "title": "About SPS Engineering Solutions | Hyderabad",
+      "ldTypes": [
+        "ProfessionalService",
+        "BreadcrumbList",
+        "AboutPage"
+      ]
+    },
+    {
+      "page": "/contact/",
+      "title": "Contact SPS Engineering Solutions, Hyderabad | Request a Quote",
+      "ldTypes": [
+        "ProfessionalService",
+        "BreadcrumbList",
+        "ContactPage"
+      ]
+    },
+    {
+      "page": "/privacy/",
+      "title": "Privacy Notice | SPS Engineering Solutions",
+      "ldTypes": [
+        "ProfessionalService",
+        "BreadcrumbList"
+      ]
+    },
+    {
+      "page": "/credits/",
+      "title": "Image & Font Credits | SPS Engineering Solutions",
+      "ldTypes": [
+        "ProfessionalService",
+        "BreadcrumbList"
+      ]
+    }
+  ],
+  "problems": []
+}

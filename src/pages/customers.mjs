@@ -25,7 +25,7 @@ ${crumbs(trail)}
 </section>
 <div class="wrap section" style="padding-top:0">
   <h2 class="sr-only">Customer logos</h2>
-  ${logoGrid(customers)}
+  ${logoGrid(customers.filter((c) => !c.verify))}
   <p style="margin-top:40px"><a class="link-arrow" href="/industries/">Industries we serve ${icon.arrow}</a></p>
 </div>
 ${ctaBand()}

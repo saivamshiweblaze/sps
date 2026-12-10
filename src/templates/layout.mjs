@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { company, contact, leadership, nav, navGroups, SITE_URL } from '../data/site.mjs';
 import { published, serviceUrl } from '../data/services.mjs';
 
@@ -9,6 +10,10 @@ export const esc = (s = '') =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const IMG = '/assets/img/';
+// Content hashes for cache-busting CSS/JS, so they can be cached as immutable.
+const ver = (rel) => createHash('sha256').update(readFileSync(new URL(rel, import.meta.url))).digest('hex').slice(0, 10);
+const V_CSS = ver('../styles/main.css');
+const V_JS = ver('../scripts/main.js');
 
 // ───────── Icons (inline, decorative) ─────────
 const svg = (cls, d) => `<svg class="i ${cls}" viewBox="0 0 20 20" aria-hidden="true" focusable="false">${d}</svg>`;
@@ -191,7 +196,7 @@ export function page({ path, title, description, active = '', body, schema = [],
 ${noindex ? '<meta name="robots" content="noindex, follow">' : ''}
 ${file ? '' : `<link rel="canonical" href="${canonical}">`}
 <link rel="preload" href="/assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="stylesheet" href="/assets/css/main.css?v=${V_CSS}">
 <meta name="theme-color" content="#11291a">
 <meta name="geo.region" content="IN-TG">
 <meta name="geo.placename" content="${esc(company.city)}">
@@ -209,7 +214,7 @@ ${file ? '' : `<link rel="canonical" href="${canonical}">`}
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</script>
-<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/main.js?v=${V_JS}" defer></script>
 </head>
 <body data-page="${esc(active)}">
 ${header(active)}

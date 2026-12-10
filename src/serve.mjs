@@ -20,9 +20,25 @@ async function isDir(p) {
   try { return (await stat(p)).isDirectory(); } catch { return false; }
 }
 
+// Local stand-in for the Vercel Function at /api/enquiry (same handler module).
+async function api(req, res) {
+  const { POST, GET } = await import('../api/enquiry.js');
+  const chunks = [];
+  for await (const c of req) chunks.push(c);
+  const request = new Request(`http://${req.headers.host}${req.url}`, {
+    method: req.method,
+    headers: { ...req.headers, 'x-forwarded-for': req.socket.remoteAddress || '' },
+    body: req.method === 'POST' ? Buffer.concat(chunks) : undefined,
+  });
+  const response = await (req.method === 'POST' ? POST(request) : GET(request));
+  res.writeHead(response.status, Object.fromEntries(response.headers));
+  res.end(Buffer.from(await response.arrayBuffer()));
+}
+
 createServer(async (req, res) => {
   try {
     const url = new URL(req.url, 'http://localhost');
+    if (url.pathname === '/api/enquiry') return api(req, res);
     const rel = decodeURIComponent(url.pathname);
     const file = path.normalize(path.join(dist, rel));
     if (!file.startsWith(dist)) { res.writeHead(400).end(); return; }
